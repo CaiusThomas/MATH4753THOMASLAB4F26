@@ -4,16 +4,21 @@ export(binFit)
 export(binSim)
 export(birthday)
 export(myncurve)
+export(ntickets)
 importFrom(grDevices,rainbow)
 importFrom(graphics,
   abline,
   barplot,
+  curve,
   legend,
+  plot,
   points,
   polygon
 )
 importFrom(stats,
   dbinom,
   dnorm,
+  optimize,
+  pbinom,
   pnorm
 )

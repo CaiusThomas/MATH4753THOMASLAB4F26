@@ -21,3 +21,6 @@ Suggests:
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.1.0
 Config/testthat/edition: 3
+Imports: 
+    graphics,
+    stats
