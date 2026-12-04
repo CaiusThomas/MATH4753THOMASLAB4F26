@@ -1,26 +1,36 @@
 Package: MATH4753THOMASF26
 Title: Functions for MATH 4753 Labs
-Authors@R: 
+Authors@R:
     person("Caius", "Thomas", , "caius.e.thomas-1@ou.edu", role = c("aut", "cre"))
 Description: Functions written for the MATH 4753 laboratories at the
     University of Oklahoma. Includes tools for comparing binomial
-    simulations and observed data to exact binomial probabilities.
+    simulations and observed data to exact binomial probabilities, and a
+    set of tools for YouTube transcripts: download subtitle files for a
+    playlist or channel with 'yt-dlp' (oldest video first, with a log so
+    later runs only fetch new videos), turn them into clean text files,
+    combine the text into PDF files sized for 'NotebookLM', and plot the
+    words used.
 Version: 0.0.0.9000
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 URL: https://github.com/CaiusThomas/MATH4753THOMASLAB4F26
 BugReports: https://github.com/CaiusThomas/MATH4753THOMASLAB4F26/issues
-Depends: 
+Depends:
     R (>= 3.5)
+Imports:
+    ggplot2,
+    graphics,
+    grDevices,
+    stats,
+    utils
 LazyData: true
-Suggests: 
+Suggests:
     knitr,
     rmarkdown,
     testthat (>= 3.0.0)
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.1.0
+SystemRequirements: yt-dlp (https://github.com/yt-dlp/yt-dlp), needed
+    only by Ytubevtt()
+Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
-Imports: 
-    graphics,
-    stats

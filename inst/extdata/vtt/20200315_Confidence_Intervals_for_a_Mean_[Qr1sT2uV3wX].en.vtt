@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Today we look at confidence intervals for a population mean.
+
+2
+00:00:03.000 --> 00:00:06.000
+A confidence interval gives a range of plausible values for
+
+3
+00:00:06.000 --> 00:00:09.000
+the parameter &amp; tells us how precise our estimate is. The
+
+4
+00:00:09.000 --> 00:00:12.000
+interval is the sample mean plus or minus a margin of error.
+
+5
+00:00:12.000 --> 00:00:15.000
+The margin of error is a critical value from the t
+
+6
+00:00:15.000 --> 00:00:18.000
+distribution times the standard error. The standard error is
+
+7
+00:00:18.000 --> 00:00:21.000
+the standard deviation divided by the square root of the
+
+8
+00:00:21.000 --> 00:00:24.000
+sample size. So larger samples give narrower intervals. A
+
+9
+00:00:24.000 --> 00:00:27.000
+95% confidence interval does not mean there is a 95%
+
+10
+00:00:27.000 --> 00:00:30.000
+probability that the true mean is in this particular
+
+11
+00:00:30.000 --> 00:00:33.000
+interval. It means that if we repeated the sampling many
+
+12
+00:00:33.000 --> 00:00:36.000
+times, about 95% of the intervals we build would capture the
+
+13
+00:00:36.000 --> 00:00:39.000
+true mean. In R you can get the interval with the t.test
+
+14
+00:00:39.000 --> 00:00:42.000
+function. Always check the assumptions: the data should be a
+
+15
+00:00:42.000 --> 00:00:45.000
+random sample and roughly normal, or the sample size should
+
+16
+00:00:45.000 --> 00:00:48.000
+be large.
+

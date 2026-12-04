@@ -1,0 +1,207 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:03.000 align:start position:0%
+[Music]
+
+00:00:00.160 --> 00:00:02.860 align:start position:0%
+ 
+in<00:00:00.460><c> this</c><00:00:00.760><c> video</c><00:00:01.060><c> we're</c><00:00:01.360><c> going</c><00:00:01.660><c> to</c><00:00:01.960><c> talk</c>
+
+00:00:02.860 --> 00:00:02.870 align:start position:0%
+in this video we're going to talk
+ 
+
+00:00:02.870 --> 00:00:05.570 align:start position:0%
+in this video we're going to talk
+about<00:00:03.170><c> the</c><00:00:03.470><c> standard</c><00:00:03.770><c> deviation</c><00:00:04.070><c> and</c><00:00:04.370><c> the</c><00:00:04.670><c> variance</c>
+
+00:00:05.570 --> 00:00:05.580 align:start position:0%
+about the standard deviation and the variance
+ 
+
+00:00:05.580 --> 00:00:08.280 align:start position:0%
+about the standard deviation and the variance
+the<00:00:05.880><c> variance</c><00:00:06.180><c> measures</c><00:00:06.480><c> how</c><00:00:06.780><c> spread</c><00:00:07.080><c> out</c><00:00:07.380><c> the</c>
+
+00:00:08.280 --> 00:00:08.290 align:start position:0%
+the variance measures how spread out the
+ 
+
+00:00:08.290 --> 00:00:10.990 align:start position:0%
+the variance measures how spread out the
+data<00:00:08.590><c> are</c><00:00:08.890><c> around</c><00:00:09.190><c> the</c><00:00:09.490><c> mean</c><00:00:09.790><c> to</c><00:00:10.090><c> get</c>
+
+00:00:10.990 --> 00:00:11.000 align:start position:0%
+data are around the mean to get
+ 
+
+00:00:11.000 --> 00:00:13.700 align:start position:0%
+data are around the mean to get
+it<00:00:11.300><c> you</c><00:00:11.600><c> find</c><00:00:11.900><c> each</c><00:00:12.200><c> deviation</c><00:00:12.500><c> from</c><00:00:12.800><c> the</c>
+
+00:00:13.700 --> 00:00:13.710 align:start position:0%
+it you find each deviation from the
+ 
+
+00:00:13.710 --> 00:00:16.410 align:start position:0%
+it you find each deviation from the
+mean<00:00:14.010><c> square</c><00:00:14.310><c> it</c><00:00:14.610><c> add</c><00:00:14.910><c> them</c><00:00:15.210><c> up</c><00:00:15.510><c> and</c>
+
+00:00:16.410 --> 00:00:16.420 align:start position:0%
+mean square it add them up and
+ 
+
+00:00:16.420 --> 00:00:19.120 align:start position:0%
+mean square it add them up and
+divide<00:00:16.720><c> by</c><00:00:17.020><c> n</c><00:00:17.320><c> minus</c><00:00:17.620><c> one</c><00:00:17.920><c> we</c><00:00:18.220><c> divide</c>
+
+00:00:19.120 --> 00:00:19.130 align:start position:0%
+divide by n minus one we divide
+ 
+
+00:00:19.130 --> 00:00:21.830 align:start position:0%
+divide by n minus one we divide
+by<00:00:19.430><c> n</c><00:00:19.730><c> minus</c><00:00:20.030><c> one</c><00:00:20.330><c> rather</c><00:00:20.630><c> than</c><00:00:20.930><c> n</c>
+
+00:00:21.830 --> 00:00:21.840 align:start position:0%
+by n minus one rather than n
+ 
+
+00:00:21.840 --> 00:00:24.540 align:start position:0%
+by n minus one rather than n
+because<00:00:22.140><c> the</c><00:00:22.440><c> sample</c><00:00:22.740><c> mean</c><00:00:23.040><c> is</c><00:00:23.340><c> itself</c><00:00:23.640><c> an</c>
+
+00:00:24.540 --> 00:00:24.550 align:start position:0%
+because the sample mean is itself an
+ 
+
+00:00:24.550 --> 00:00:27.250 align:start position:0%
+because the sample mean is itself an
+estimate<00:00:24.850><c> the</c><00:00:25.150><c> standard</c><00:00:25.450><c> deviation</c><00:00:25.750><c> is</c><00:00:26.050><c> the</c><00:00:26.350><c> square</c>
+
+00:00:27.250 --> 00:00:27.260 align:start position:0%
+estimate the standard deviation is the square
+ 
+
+00:00:27.260 --> 00:00:29.960 align:start position:0%
+estimate the standard deviation is the square
+root<00:00:27.560><c> of</c><00:00:27.860><c> the</c><00:00:28.160><c> variance</c><00:00:28.460><c> so</c><00:00:28.760><c> it</c><00:00:29.060><c> is</c>
+
+00:00:29.960 --> 00:00:29.970 align:start position:0%
+root of the variance so it is
+ 
+
+00:00:29.970 --> 00:00:32.670 align:start position:0%
+root of the variance so it is
+back<00:00:30.270><c> in</c><00:00:30.570><c> the</c><00:00:30.870><c> original</c><00:00:31.170><c> units</c><00:00:31.470><c> um</c><00:00:31.770><c> a</c>
+
+00:00:32.670 --> 00:00:32.680 align:start position:0%
+back in the original units um a
+ 
+
+00:00:32.680 --> 00:00:35.380 align:start position:0%
+back in the original units um a
+small<00:00:32.980><c> standard</c><00:00:33.280><c> deviation</c><00:00:33.580><c> means</c><00:00:33.880><c> the</c><00:00:34.180><c> values</c><00:00:34.480><c> sit</c>
+
+00:00:35.380 --> 00:00:35.390 align:start position:0%
+small standard deviation means the values sit
+ 
+
+00:00:35.390 --> 00:00:38.090 align:start position:0%
+small standard deviation means the values sit
+close<00:00:35.690><c> to</c><00:00:35.990><c> the</c><00:00:36.290><c> mean</c><00:00:36.590><c> a</c><00:00:36.890><c> large</c><00:00:37.190><c> standard</c>
+
+00:00:38.090 --> 00:00:38.100 align:start position:0%
+close to the mean a large standard
+ 
+
+00:00:38.100 --> 00:00:40.800 align:start position:0%
+close to the mean a large standard
+deviation<00:00:38.400><c> means</c><00:00:38.700><c> the</c><00:00:39.000><c> values</c><00:00:39.300><c> are</c><00:00:39.600><c> spread</c><00:00:39.900><c> widely</c>
+
+00:00:40.800 --> 00:00:40.810 align:start position:0%
+deviation means the values are spread widely
+ 
+
+00:00:40.810 --> 00:00:43.510 align:start position:0%
+deviation means the values are spread widely
+for<00:00:41.110><c> a</c><00:00:41.410><c> normal</c><00:00:41.710><c> distribution</c><00:00:42.010><c> about</c><00:00:42.310><c> sixty</c><00:00:42.610><c> eight</c>
+
+00:00:43.510 --> 00:00:43.520 align:start position:0%
+for a normal distribution about sixty eight
+ 
+
+00:00:43.520 --> 00:00:46.220 align:start position:0%
+for a normal distribution about sixty eight
+percent<00:00:43.820><c> of</c><00:00:44.120><c> values</c><00:00:44.420><c> fall</c><00:00:44.720><c> within</c><00:00:45.020><c> one</c><00:00:45.320><c> standard</c>
+
+00:00:46.220 --> 00:00:46.230 align:start position:0%
+percent of values fall within one standard
+ 
+
+00:00:46.230 --> 00:00:48.930 align:start position:0%
+percent of values fall within one standard
+deviation<00:00:46.530><c> of</c><00:00:46.830><c> the</c><00:00:47.130><c> mean</c><00:00:47.430><c> and</c><00:00:47.730><c> about</c><00:00:48.030><c> ninety</c>
+
+00:00:48.930 --> 00:00:48.940 align:start position:0%
+deviation of the mean and about ninety
+ 
+
+00:00:48.940 --> 00:00:51.640 align:start position:0%
+deviation of the mean and about ninety
+five<00:00:49.240><c> percent</c><00:00:49.540><c> fall</c><00:00:49.840><c> within</c><00:00:50.140><c> two</c><00:00:50.440><c> standard</c><00:00:50.740><c> deviations</c>
+
+00:00:51.640 --> 00:00:51.650 align:start position:0%
+five percent fall within two standard deviations
+ 
+
+00:00:51.650 --> 00:00:54.350 align:start position:0%
+five percent fall within two standard deviations
+this<00:00:51.950><c> is</c><00:00:52.250><c> called</c><00:00:52.550><c> the</c><00:00:52.850><c> empirical</c><00:00:53.150><c> rule</c><00:00:53.450><c> and</c>
+
+00:00:54.350 --> 00:00:54.360 align:start position:0%
+this is called the empirical rule and
+ 
+
+00:00:54.360 --> 00:00:57.060 align:start position:0%
+this is called the empirical rule and
+it<00:00:54.660><c> is</c><00:00:54.960><c> a</c><00:00:55.260><c> handy</c><00:00:55.560><c> check</c><00:00:55.860><c> on</c><00:00:56.160><c> your</c>
+
+00:00:57.060 --> 00:00:57.070 align:start position:0%
+it is a handy check on your
+ 
+
+00:00:57.070 --> 00:00:59.770 align:start position:0%
+it is a handy check on your
+data<00:00:57.370><c> remember</c><00:00:57.670><c> that</c><00:00:57.970><c> the</c><00:00:58.270><c> standard</c><00:00:58.570><c> deviation</c><00:00:58.870><c> like</c>
+
+00:00:59.770 --> 00:00:59.780 align:start position:0%
+data remember that the standard deviation like
+ 
+
+00:00:59.780 --> 00:01:02.480 align:start position:0%
+data remember that the standard deviation like
+the<00:01:00.080><c> mean</c><00:01:00.380><c> is</c><00:01:00.680><c> sensitive</c><00:01:00.980><c> to</c><00:01:01.280><c> outliers</c><00:01:01.580><c> so</c>
+
+00:01:02.480 --> 00:01:02.490 align:start position:0%
+the mean is sensitive to outliers so
+ 
+
+00:01:02.490 --> 00:01:05.190 align:start position:0%
+the mean is sensitive to outliers so
+the<00:01:02.790><c> interquartile</c><00:01:03.090><c> range</c><00:01:03.390><c> is</c><00:01:03.690><c> a</c><00:01:03.990><c> robust</c><00:01:04.290><c> alternative</c>
+
+00:01:05.190 --> 00:01:05.200 align:start position:0%
+the interquartile range is a robust alternative
+ 
+
+00:01:05.200 --> 00:01:07.900 align:start position:0%
+the interquartile range is a robust alternative
+for<00:01:05.500><c> skewed</c><00:01:05.800><c> data</c>
+
+00:01:07.900 --> 00:01:07.910 align:start position:0%
+for skewed data
+ 
+

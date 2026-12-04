@@ -1,0 +1,328 @@
+---
+title: "YouTube transcripts: from playlist to NotebookLM"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{YouTube transcripts: from playlist to NotebookLM}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753THOMASF26)
+```
+
+# Overview
+
+This package has four functions that work as a pipeline. Each one reads
+what the one before it made:
+
+| Step | Function      | Reads                    | Makes                                   |
+|------|---------------|--------------------------|-----------------------------------------|
+| 1    | `Ytubevtt()`  | a YouTube playlist URL   | `.vtt` subtitle files + `archivelog.txt` |
+| 2    | `Ytubetxt()`  | the `.vtt` files         | clean `.txt` files in `textfiles/`      |
+| 3    | `Ytubepdf()`  | `textfiles/`             | PDFs for NotebookLM in `pdfs/`          |
+| 4    | `YtubePlot()` | `textfiles/`             | a plot of the words used                |
+
+All four take the same folder, so a full run looks like this:
+
+```{r, eval = FALSE}
+Ytubevtt("https://www.youtube.com/@gregmartin/videos",
+         dir.name = "StatsGregMartin", max.file = 10)
+Ytubetxt("StatsGregMartin")
+Ytubepdf("StatsGregMartin")
+YtubePlot("StatsGregMartin")
+```
+
+and leaves this layout on disk:
+
+```
+StatsGregMartin/
+|-- archivelog.txt                                   <- videos already downloaded
+|-- failedlog.txt                                    <- videos that failed, and why
+|-- 20130522_Intro_to_Statistics_[abc123XYZ_-].en.vtt
+|-- ...
+|-- textfiles/
+|   |-- 20130522_Intro_to_Statistics_[abc123XYZ_-].txt
+|   `-- ...
+`-- pdfs/
+    |-- StatsGregMartin_part01.pdf
+    `-- ...
+```
+
+# Before you start: install yt-dlp
+
+`Ytubevtt()` uses the free command line program
+[yt-dlp](https://github.com/yt-dlp/yt-dlp) to talk to YouTube. The other
+three functions do not need it. Install it once:
+
+* **Windows:** `winget install yt-dlp` in a Command Prompt, or download
+  `yt-dlp.exe` from the GitHub releases page.
+* **Mac:** `brew install yt-dlp`
+* **Any system with Python:** `pip install yt-dlp`
+
+Check that R can find it:
+
+```{r, eval = FALSE}
+Sys.which("yt-dlp")   # should print a path, not ""
+```
+
+If it prints `""` you can still use it by giving the full path, for example
+`Ytubevtt(..., yt.dlp = "C:/tools/yt-dlp.exe")`. YouTube changes often, so
+if downloads suddenly stop working, update yt-dlp first (`yt-dlp -U`, or
+`pip install -U yt-dlp`).
+
+# The example files
+
+This vignette is built without internet access, so the examples use three
+small `.vtt` files that come with the package. They are short made-up
+statistics lectures in exactly the format `Ytubevtt()` saves: two use
+YouTube's *automatic* captions and one uses captions typed by the
+uploader. We copy them to a temporary folder that plays the part of the
+download folder:
+
+```{r}
+demo.dir = file.path(tempdir(), "StatsDemo")
+dir.create(demo.dir, showWarnings = FALSE)
+vtts = list.files(system.file("extdata", "vtt", package = "MATH4753THOMASF26"),
+                  full.names = TRUE)
+file.copy(vtts, demo.dir)
+list.files(demo.dir)
+```
+
+# Step 1: `Ytubevtt()` downloads the subtitles
+
+```{r, eval = FALSE}
+Ytubevtt(
+  playlist.url = "https://www.youtube.com/@gregmartin/videos",
+  dir.name = "StatsGregMartin",
+  max.file = 10
+)
+```
+
+The first run on a new folder prints something like:
+
+```
+Created directory: C:\Users\you\Documents\StatsGregMartin
+Finding videos in playlist...
+Videos in playlist: 412  |  already downloaded: 0
+Videos queued: 10
+  |======================================================================| 100%
+
+9 transcript file(s) successfully downloaded.
+1 video(s) FAILED (details saved in failedlog.txt):
+  kX3_q9TmLb0: No 'en' subtitles available for this video
+```
+
+Running exactly the same command again does **not** download the same 10
+videos. It carries on with the next ones:
+
+```
+Finding videos in playlist...
+1 video(s) failed in an earlier run and were skipped. Use retry.failed = TRUE to try them again.
+Videos in playlist: 412  |  already downloaded: 9
+Videos queued: 10
+  |======================================================================| 100%
+
+10 transcript file(s) successfully downloaded.
+```
+
+## How it decides what to download
+
+1. **Oldest first.** A channel's `/videos` page lists the newest video
+   first, so the function asks yt-dlp for the list in reverse
+   (`--playlist-reverse`).
+2. **The archive log.** `archivelog.txt` has one line per video already
+   downloaded, such as `youtube dQw4w9WgXcQ` (the same format yt-dlp uses
+   for its own `--download-archive`). Those videos are removed from the
+   list *before* `max.file` is applied, so `max.file = 10` always means
+   "10 new videos".
+3. **Only real files count.** A video is written to the log only after its
+   `.vtt` file has appeared in the folder. (yt-dlp's own archive marks a
+   video as done even when it had no subtitles, which is one way files go
+   missing.) If the log is deleted, it is rebuilt from the video IDs in
+   the `.vtt` file names, so files are never downloaded twice.
+4. **Failures are reported.** If no `.vtt` file appears, you are told which
+   video failed and why, and it is saved in `failedlog.txt`. Failed videos
+   are skipped on later runs so they do not use up your `max.file` every
+   time; use `retry.failed = TRUE` to try them again.
+5. **Being blocked.** If YouTube answers "HTTP Error 429" or "Sign in to
+   confirm you're not a bot", the function stops early and the videos it
+   did not reach are *not* marked as failed. Wait a while and run it again.
+
+## Extra options
+
+| Argument       | Default   | What it does |
+|----------------|-----------|--------------|
+| `max.file`     | `NULL`    | How many *new* files to get. `NULL` gets all of them. |
+| `lang`         | `"en"`    | Subtitle language. |
+| `pause`        | `2`       | Seconds to wait between videos, so YouTube is less likely to block you. |
+| `retry.failed` | `FALSE`   | Try the videos in `failedlog.txt` again. |
+| `extra.args`   | `NULL`    | Extra yt-dlp options, e.g. `c("--cookies-from-browser", "firefox")` if YouTube asks you to sign in. |
+| `yt.dlp`       | `"yt-dlp"`| Path to yt-dlp if it is not on your PATH. |
+
+The function returns (invisibly) a data frame with one row per video tried,
+so you can keep it and look at the results:
+
+```{r, eval = FALSE}
+res = Ytubevtt("https://www.youtube.com/@gregmartin/videos",
+               dir.name = "StatsGregMartin", max.file = 10)
+res[res$result == "failed", ]
+```
+
+# Step 2: `Ytubetxt()` makes clean text files
+
+A raw `.vtt` file from YouTube's automatic captions looks like this:
+
+```{r}
+raw = readLines(vtts[1])
+cat(raw[1:22], sep = "\n")
+```
+
+There are timestamps, timing tags, a `[Music]` label, and every line of
+speech appears **three times** because the captions scroll. `Ytubetxt()`
+takes all of that out:
+
+```{r}
+txt = Ytubetxt(demo.dir)
+txt
+```
+
+Each `.txt` file has the title and date at the top, then the speech:
+
+```{r}
+first = file.path(demo.dir, "textfiles", txt$file[1])
+cat(readLines(first), sep = "\n")
+```
+
+Points to notice:
+
+* **Repeats are gone.** "hello everyone and welcome to this video" appears
+  once. Without this step the word counts would be about three times too
+  big, which would make `Ytubepdf()` split the PDFs far too early.
+* **The date comes from the file name.** `.vtt` files do not hold the
+  upload date, so `Ytubevtt()` puts it at the front of the file name
+  (`20200110_...`), and `Ytubetxt()` reads it from there.
+* **Only new files are converted.** Run it again after downloading more
+  videos and the old ones are skipped (use `overwrite = TRUE` to redo them):
+
+```{r}
+txt = Ytubetxt(demo.dir)
+table(txt$status)
+```
+
+# Step 3: `Ytubepdf()` makes PDFs for NotebookLM
+
+A free NotebookLM notebook takes at most **50 sources**, each under
+**200 MB** and under **500,000 words**. `Ytubepdf()` joins the transcripts
+in date order and starts a new PDF whenever the next transcript would take
+the current PDF over **either** `word.count` (default 300,000) **or**
+`file.size` (default 150 MB). It warns you if more than 50 PDFs would be
+made.
+
+```{r}
+pdfs = Ytubepdf(demo.dir)
+pdfs
+```
+
+Our three short transcripts fit in one PDF. To see the splitting work, set
+a small word limit. Each transcript has fewer than 200 words, but any two
+together have more, so each one gets its own PDF:
+
+```{r}
+pdfs = Ytubepdf(demo.dir, word.count = 200)
+pdfs
+list.files(file.path(demo.dir, "pdfs"))
+```
+
+Old PDFs from an earlier run are deleted first, so the `pdfs` folder always
+matches the latest transcripts. Each transcript starts on a new page with
+its title in bold, and the text in the PDF is real, searchable text (not a
+picture), which is what NotebookLM needs. The PDFs are drawn with R's own
+`pdf()` device, so you do not need LaTeX.
+
+For a real channel, word count is nearly always the limit that matters: a
+300,000 word PDF is only a few MB.
+
+# Step 4: `YtubePlot()` shows the words used
+
+Following *Text Mining with R* (Silge and Robinson,
+<https://www.tidytextmining.com/>), the text is split into words, made
+lower case, and common "stop words" are removed. These are words like
+"the", "and" and "is", plus filler words that come up in speech such as
+"um", "okay" and "gonna".
+
+## Most used words
+
+```{r, fig.width = 7, fig.height = 5}
+YtubePlot(demo.dir, top.n = 15)
+```
+
+The colour shows the share of videos that use each word. "mean", "data"
+and "values" are dark because every video uses them; "median" is light
+because only one video does, even though it is used a lot there.
+
+## Most distinctive words (tf-idf)
+
+`type = "tfidf"` ranks words by how much they belong to **one** video:
+used a lot in that video but rarely in the others. A word used in every
+video scores 0. This gives a quick summary of what each video is about:
+
+```{r, fig.width = 7, fig.height = 6}
+YtubePlot(demo.dir, top.n = 15, type = "tfidf")
+```
+
+## Using the numbers behind the plot
+
+The function returns a ggplot object, so you can save it, change it with
+ggplot2, or look at the counts in `p$data`:
+
+```{r}
+p = YtubePlot(demo.dir, top.n = 10)
+p$data
+```
+
+Words that are said in every video of one channel, such as the presenter's
+name, can be removed with `extra.stop.words`:
+
+```{r, fig.width = 7, fig.height = 4}
+YtubePlot(demo.dir, top.n = 10, extra.stop.words = c("mean", "data"))
+```
+
+# Troubleshooting
+
+| Problem | What to do |
+|---------|-----------|
+| `Could not find yt-dlp` | Install it (see the top of this page) or give the path with `yt.dlp =`. |
+| Many videos fail with "No 'en' subtitles" | Those videos have no English captions at all. Nothing can be downloaded for them. |
+| `YouTube started blocking requests` | Wait, then run again with a bigger `pause`, or add `extra.args = c("--cookies-from-browser", "firefox")`. |
+| Downloads stopped working everywhere | Update yt-dlp: `yt-dlp -U` or `pip install -U yt-dlp`. |
+| More than 50 PDFs | Use a larger `word.count`, up to 500,000. |
+
+# Appendix: how the package was built
+
+The package was made with **usethis** (to set up files), **roxygen2** (to
+write the help pages from comments above each function) and **devtools**
+(to document, test, check and build).
+
+```{r, eval = FALSE}
+# one time set up
+usethis::create_package("MATH4753THOMASF26")
+usethis::use_mit_license()
+usethis::use_testthat()
+usethis::use_package("ggplot2")              # adds ggplot2 to Imports
+usethis::use_vignette("ytube")               # makes this file
+
+# each time a function is added or changed
+usethis::use_r("Ytubevtt")                   # makes R/Ytubevtt.R
+devtools::document()                         # roxygen comments -> man/*.Rd + NAMESPACE
+devtools::test()                             # run tests/testthat
+devtools::check()                            # full R CMD check: aim for 0 errors, 0 warnings, 0 notes
+devtools::build()                            # makes MATH4753THOMASF26_x.y.z.tar.gz
+```
